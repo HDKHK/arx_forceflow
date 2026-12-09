@@ -4,7 +4,7 @@
 
 ## 环境与文件
 
-项目不包含数据、模型权重及 Python 环境。服务器已有环境可复用 `/home/wjb/PI_Project/.venv`。历史环境采用 Python 3.12 与 LeRobot 源码版本 `45a0756dfda4010eef6c0bfb2a95c5dd23c03fc6`。该服务器的 LeRobot 目录没有 Git 元数据，历史运行使用的源码存在项目环境依赖，单凭版本号尚不能保证新环境与原环境完全一致。
+准备 Python 3.12、LeRobot 训练环境、Zarr 数据及模型权重。现有服务器可复用 `/home/wjb/PI_Project/.venv`，历史环境参考的 LeRobot 版本为 `45a0756dfda4010eef6c0bfb2a95c5dd23c03fc6`。
 
 需要单独准备 `lerobot/pi0_base` 权重、PaliGemma tokenizer 及对应访问权限。修改配置中的数据、权重、预处理脚本和输出路径。现有 `configs/whiteboard_smooth64.yaml` 是白板任务示例，`data_preprocess` 包含原始预处理脚本。
 
@@ -61,4 +61,4 @@ bash run_robot.sh preview --strategy first --action-steps 8 \
   --noise-mode fixed --seed 44 --max-seconds 10
 ```
 
-`preview` 仅预览。需要实机运动时将 `preview` 改为 `execute`，先确认机器人初始姿态、夹爪范围和环境。插值时长针对每个动作目标，`Ctrl+C` 停止客户端，实体急停使用机器人急停装置。更多参数见 `inference/README.md`，其中部分实验数字对应早期 32 步权重。
+`preview` 仅预览。需要实机运动时将 `preview` 改为 `execute`，先确认机器人初始姿态、夹爪范围和环境。插值时长针对每个动作目标，`Ctrl+C` 停止客户端，实体急停使用机器人急停装置。更多参数见 `PI_Project/inference/README.md`，其中部分实验数字对应早期 32 步权重。
