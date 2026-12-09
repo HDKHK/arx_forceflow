@@ -1,0 +1,46 @@
+source_zarr: /home/wjb/Data/arx_right_arm_strawberry_task/zarr/zarr_smooth_cut/dataset.zarr
+dataset_root: /home/wjb/Data/arx_right_arm_strawberry_task/lerobot
+repo_id: local/arx_strawberry_combined_smooth32
+camera_names:
+- camera_h
+- camera_r
+fps: 30
+task: Pick up the only strawberry in the box and place it on the plate.
+base_model: /home/wjb/PI_Project/models/pi0_base
+training:
+  output_dir: /home/wjb/PI_Project/runs/pi0_expert_combined_smooth32
+  gpus: 3
+  batch_size_per_gpu: 32
+  steps: 20000
+  eval_steps: 500
+  save_freq: 500
+  num_workers_per_gpu: 2
+  seed: 42
+  train_expert_only: true
+evaluation:
+  n_action_steps: 8
+  batch_size: 8
+  seeds:
+  - 42
+  - 43
+  - 44
+  interval: 500
+  report_horizons:
+  - 8
+  - 32
+dataset_eval_split: 0.02
+model:
+  n_obs_steps: 1
+  chunk_size: 32
+  n_action_steps: 32
+preparation:
+  smoothed_low_dim_dir: /home/wjb/Data/arx_right_arm_strawberry_task/mid_process_data/smoothed_low_dim
+  action_kind: joint
+  smooth_script: /home/wjb/Data/Data_Preprocess/data_smooth.py
+  cut_script: /home/wjb/Data/Data_Preprocess/data_cut.py
+  sources:
+  - name: collection1
+    source_dir: /home/wjb/Data/arx_right_arm_strawberry_task/zarr/zarr_original/gravity_collect_1
+  - name: collection2
+    source_dir: /home/wjb/Data/arx_right_arm_strawberry_task/zarr/zarr_original/gravity_collect_2
+  trim_ratio: 0.95

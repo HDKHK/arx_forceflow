@@ -1,0 +1,14 @@
+.venv/
+.runtime/
+__pycache__/
+*.pyc
+runs/
+models/
+vendor/
+data/
+runtime/
+*.zarr/
+*.npz
+*.safetensors
+*.pt
+.env

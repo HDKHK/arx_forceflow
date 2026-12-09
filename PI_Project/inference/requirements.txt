@@ -1,0 +1,3 @@
+# 仅传输层。服务器继续使用原PI_Project/.venv；机器人继续使用DP_Project/.venv。
+websockets==17.4
+msgpack==1.2.4
