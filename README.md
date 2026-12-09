@@ -51,11 +51,11 @@ bash run_server.sh --checkpoint ../runs/pi0_expert_whiteboard_smooth64/checkpoin
   --task "Pick up the whiteboard eraser and wipe the writing off the whiteboard." --device cuda:0
 ```
 
-在机器人端准备 ROS2 Jazzy、ARX X5 工作空间及 Python 环境，检查 `run_robot.sh` 的 ROS 工作空间、Python 路径和 ROS_DOMAIN_ID。将 `open_tunnel.sh` 中的服务器地址改为实际地址，建立隧道并预览：
+在机器人端准备 ROS2 Jazzy、ARX X5 工作空间及 Python 环境，检查 `run_robot.sh` 的 ROS 工作空间、Python 路径和 ROS_DOMAIN_ID。运行隧道脚本时填写训练服务器的 SSH 用户名、地址和端口，再预览：
 
 ```bash
 cd /home/arx/wjb/PI_Project/inference
-bash open_tunnel.sh
+bash open_tunnel.sh <服务器用户名> <服务器地址> <SSH端口>
 bash run_robot.sh preview --strategy first --action-steps 8 \
   --interpolate --interpolation-duration 0.1 --interpolation-hz 30 \
   --noise-mode fixed --seed 44 --max-seconds 10

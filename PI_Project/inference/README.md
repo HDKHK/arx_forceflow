@@ -18,11 +18,11 @@ bash run_server.sh \
 
 ## 机器人端连接
 
-按现场环境配置 `open_tunnel.sh` 的服务器地址，以及 `run_robot.sh` 的 ROS 工作空间和 Python 路径。启动机器人驱动和相机后，在机器人端执行：
+按现场环境配置 `run_robot.sh` 的 ROS 工作空间和 Python 路径。运行隧道脚本时填写训练服务器的 SSH 用户名、地址和端口。启动机器人驱动和相机后，在机器人端执行：
 
 ```bash
 cd /home/arx/wjb/PI_Project/inference
-bash open_tunnel.sh
+bash open_tunnel.sh <服务器用户名> <服务器地址> <SSH端口>
 bash run_robot.sh preview --strategy first --action-steps 8 \
   --noise-mode fixed --seed 42 --max-chunks 3 --max-seconds 20
 ```
