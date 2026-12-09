@@ -1,24 +1,7 @@
-  
+[prepare_collections.py](prepare_collections.py) 是总入口，依次执行平滑、裁剪和合并。
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-[prepare_collections.py](/home/wjb/Data/Data_Preprocess/prepare_collections.py) 是总入口，依次执行平滑、裁剪和合并。  
-
-[data_smooth.py](/home/wjb/Data/Data_Preprocess/data_smooth.py) 负责平滑低维数据。
-[data_cut.py](/home/wjb/Data/Data_Preprocess/data_cut.py) 负责识别静止段和计算裁剪范围。
+[data_smooth.py](data_smooth.py) 负责平滑低维数据。
+[data_cut.py](data_cut.py) 负责识别静止段和计算裁剪范围。
 
 
 ## data_cut.py数据裁剪原理
