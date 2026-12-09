@@ -61,4 +61,4 @@ bash run_robot.sh preview --strategy first --action-steps 8 \
   --noise-mode fixed --seed 44 --max-seconds 10
 ```
 
-`preview` 仅预览。需要实机运动时将 `preview` 改为 `execute`，先确认机器人初始姿态、夹爪范围和环境。插值时长针对每个动作目标，`Ctrl+C` 停止客户端，实体急停使用机器人急停装置。更多参数见 `PI_Project/inference/README.md`，其中部分实验数字对应早期 32 步权重。
+`preview` 仅预览。需要实机运动时将 `preview` 改为 `execute`，先确认机器人初始姿态、夹爪范围和环境。插值时长针对每个动作目标，`Ctrl+C` 停止客户端，实体急停使用机器人急停装置。更多参数见 `PI_Project/inference/README.md`。
